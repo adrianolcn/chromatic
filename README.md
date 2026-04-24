@@ -1,38 +1,67 @@
-# CHROMATIC
+# 🎨 CHROMATIC
 
-Gerador editorial de paletas de cores para designers e desenvolvedores front-end.
+**Um gerador editorial de paletas de cores para designers, devs front-end e pessoas que já sofreram escolhendo “só mais um tom de azul”.**
 
-CHROMATIC e um projeto estatico em HTML, CSS e JavaScript puro, pensado para gerar paletas harmonicas, validar contraste, exportar tokens de design e visualizar cores em contexto real de interface, sem framework e sem etapa de build.
+O **CHROMATIC** é um projeto estático feito com **HTML, CSS e JavaScript puro**, sem framework, sem build obrigatória e sem firula desnecessária.
 
-## Destaques
+Ele foi criado para gerar paletas harmônicas, analisar contraste, exportar tokens de design e ajudar a visualizar cores em um contexto real de interface. Tudo isso com uma estética editorial, responsiva e bilíngue.
 
-- 7 modos de harmonia
-- edicao individual e travamento de cores
-- exportacao em CSS, SCSS, JSON, Tailwind e tokens semanticos
-- analise de contraste WCAG AA
-- preview aplicado em componentes de interface
-- salvamento local com busca, renomeacao, duplicacao e exclusao
-- interface bilingue em portugues e ingles
-- layout responsivo para desktop, tablet e mobile
-- compativel com GitHub Pages
+---
 
-## Preview
+## ✨ O que ele faz?
 
-Se quiser publicar screenshots no repositorio, use uma pasta como:
+- 🎛️ Gera paletas com **7 modos de harmonia**
+- 🎨 Permite escolher uma cor base
+- 🔢 Controla a quantidade de cores da paleta
+- 📋 Copia cores rapidamente para a área de transferência
+- ♿ Analisa contraste com foco em acessibilidade
+- 🧪 Ajuda a validar combinações de texto e fundo
+- 📦 Exporta tokens em:
+  - CSS
+  - SCSS
+  - JSON
+  - Tailwind
+  - Tokens semânticos
+- 💾 Salva paletas localmente
+- 🔎 Permite buscar paletas salvas
+- 🌎 Possui interface em **português** e **inglês**
+- 📱 Funciona bem em desktop, tablet e mobile
+- 🚀 Pode ser publicado facilmente no GitHub Pages
 
-```text
-src/assets/screenshots/
-```
+---
 
-Sugestoes de captura:
+## 🧠 Por que esse projeto existe?
 
-- hero + painel de controle
-- paleta ao vivo
-- analise de contraste
-- preview aplicado
-- versao mobile
+Porque escolher cores parece simples até você perceber que:
 
-## Estrutura
+> “Esse botão está bonito, mas ninguém consegue ler.”
+
+O **CHROMATIC** nasceu para transformar escolha de cores em uma experiência mais prática, visual e consciente.
+
+Ele não apenas gera combinações bonitas, mas também ajuda a pensar em **contraste**, **uso real em interface** e **tokens reutilizáveis** para projetos front-end.
+
+---
+
+## 🧰 Tecnologias utilizadas
+
+- HTML5
+- CSS3
+- JavaScript Vanilla
+- LocalStorage
+- i18n com arquivos JSON
+- Playwright para testes
+- GitHub Pages para publicação
+
+Sem React.  
+Sem Vue.  
+Sem Angular.  
+Sem build misteriosa.  
+
+Só o navegador, o código e a paleta acontecendo.
+
+---
+
+## 📁 Estrutura do projeto
 
 ```text
 chromatic/
@@ -66,52 +95,115 @@ chromatic/
 └── README.md
 ```
 
-## Como Rodar
+---
 
-### Abrindo direto
+## 🚀 Como rodar
+
+### Abrindo direto no navegador
 
 ```powershell
 start index.html
 ```
 
-### Servidor local
+### Usando servidor local
 
 ```powershell
 npm install
 npm run serve
 ```
 
-Abra:
+Depois, acesse:
 
-[http://127.0.0.1:4173](http://127.0.0.1:4173)
+```text
+http://127.0.0.1:4173
+```
 
-## Testes
+---
+
+## 🧪 Testes
+
+Para rodar os testes:
 
 ```powershell
 npm test
 ```
 
-Para abrir a suite em modo visual:
+Para abrir a suíte em modo visual:
 
 ```powershell
 npm run test:headed
 ```
 
-## Publicando no GitHub
+---
 
-### Checklist rapido
+## 🌎 Internacionalização
 
-- README pronto
-- LICENSE MIT
-- `.gitignore` cobrindo dependencias e artefatos locais
-- `.editorconfig` para padrao de formatacao
-- `.gitattributes` para normalizacao de fim de linha
-- projeto estatico compativel com GitHub Pages
+O projeto possui suporte a dois idiomas:
+
+- 🇧🇷 Português do Brasil
+- 🇺🇸 Inglês
+
+A interface usa arquivos separados de tradução em:
+
+```text
+src/locales/pt-BR.json
+src/locales/en.json
+```
+
+A troca de idioma acontece diretamente pela interface, mantendo o projeto mais acessível para diferentes públicos e também mais apresentável em portfólio.
+
+---
+
+## 🧩 Módulos principais
+
+### `src/js/palette.js`
+
+Responsável pela geração das paletas, modos de harmonia, nomes de cores e regras principais de composição.
+
+### `src/js/storage.js`
+
+Cuida da persistência local das paletas usando `localStorage`.
+
+### `src/js/i18n.js`
+
+Gerencia o carregamento dos idiomas, fallback de textos e aplicação das traduções na interface.
+
+### `src/js/export.js`
+
+Gera os formatos de exportação para CSS, SCSS, JSON, Tailwind e tokens semânticos.
+
+### `src/js/accessibility.js`
+
+Calcula luminância relativa, contraste e apoio à validação de acessibilidade.
+
+### `src/js/clipboard.js`
+
+Permite copiar cores e tokens para a área de transferência, com fallback quando necessário.
+
+### `src/js/main.js`
+
+Orquestra a interface, eventos, renderização e comunicação entre os módulos.
+
+---
+
+## 📦 Publicando no GitHub Pages
+
+### Checklist rápido
+
+Antes de publicar, confira:
+
+- [ ] README revisado
+- [ ] LICENSE adicionada
+- [ ] `.gitignore` configurado
+- [ ] `.editorconfig` presente
+- [ ] `.gitattributes` presente
+- [ ] Projeto funcionando localmente
+- [ ] Testes executando corretamente
+- [ ] Estrutura compatível com GitHub Pages
 
 ### Passo a passo
 
-1. Crie um repositorio no GitHub.
-2. No terminal, dentro de `C:\dev\chromatic`, rode:
+Crie um repositório no GitHub e, dentro da pasta do projeto, rode:
 
 ```powershell
 git add .
@@ -121,46 +213,69 @@ git remote add origin <URL_DO_REPOSITORIO>
 git push -u origin main
 ```
 
-3. No GitHub, abra `Settings > Pages`.
-4. Em `Build and deployment`, escolha:
-   - `Source`: `Deploy from a branch`
-   - `Branch`: `main`
-   - `Folder`: `/ (root)`
+Depois, no GitHub:
 
-## Sugestao de Metadados no GitHub
+1. Abra **Settings**
+2. Vá até **Pages**
+3. Em **Build and deployment**, selecione:
+   - **Source:** Deploy from a branch
+   - **Branch:** main
+   - **Folder:** `/ (root)`
 
-- Repository name: `chromatic`
-- Description: `Editorial color palette generator with accessibility analysis and export-ready design tokens.`
-- Topics: `color-palette`, `design-tokens`, `accessibility`, `vanilla-javascript`, `github-pages`, `ui-tool`
+Pronto.  
+Seu gerador de paletas já pode brilhar na internet.
 
-## Modulos
+---
 
-- `src/js/palette.js`
-  Geracao de paletas, harmonias, nomes de cor e suporte a locks.
-- `src/js/storage.js`
-  Persistencia com `localStorage` e migracao leve de dados antigos.
-- `src/js/i18n.js`
-  Carregamento de traducoes, fallback local e aplicacao dos textos na interface.
-- `src/js/export.js`
-  Geracao dos formatos de exportacao.
-- `src/js/accessibility.js`
-  Luminancia relativa, contraste, WCAG AA e sugestao de melhor cor de texto.
-- `src/js/clipboard.js`
-  Copia para area de transferencia com fallback.
-- `src/js/main.js`
-  Orquestracao da interface, renderizacao e eventos.
+## 🏷️ Sugestão de metadados para o GitHub
 
-## Roadmap
+### Repository name
 
-- importacao de tokens colados
-- download de arquivos exportados
-- comparacao entre paletas
-- simulacao de daltonismo
-- mais estrategias de tokens semanticos
+```text
+chromatic
+```
 
-## English
+### Description
 
-CHROMATIC is a static editorial-style color palette generator built with plain HTML, CSS, and JavaScript. It includes harmony-based palette generation, accessibility checks, export-ready design tokens, bilingual UI, local persistence, and a responsive interface ready for GitHub Pages.
+```text
+Editorial color palette generator with accessibility analysis and export-ready design tokens.
+```
+
+### Topics
+
+```text
+color-palette
+design-tokens
+accessibility
+vanilla-javascript
+github-pages
+frontend
+ui-tool
+i18n
+```
+
+---
+
+## 🛣️ Roadmap
+
+Algumas ideias para próximas versões:
+
+- Importação de tokens colados
+- Download direto dos arquivos exportados
+- Comparação entre paletas
+- Simulação de daltonismo
+- Mais estratégias para tokens semânticos
+- Histórico de paletas geradas
+- Modo favorito para destacar combinações especiais
+- Melhorias nos testes automatizados
+
+---
+
+## 🇺🇸 English
+
+**CHROMATIC** is a static editorial-style color palette generator built with plain HTML, CSS, and JavaScript.
+
+It helps designers and front-end developers generate harmonic palettes, check accessibility contrast, export design tokens, save palettes locally and switch between Portuguese and English.
 
 ### Run locally
 
@@ -175,6 +290,12 @@ npm run serve
 npm test
 ```
 
-## License
+---
+
+## 📄 License
 
 MIT. See [LICENSE](./LICENSE).
+
+---
+
+Made with colors, contrast and a healthy fear of unreadable buttons.
