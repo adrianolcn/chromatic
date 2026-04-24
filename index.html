@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CHROMATIC is a responsive, editorial-style color palette generator with accessibility insights and export-ready design tokens." />
+  <meta name="theme-color" content="#111111" />
+  <title>CHROMATIC — Color Palette Generator</title>
+  <link rel="icon" href="src/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero surface">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow"></p>
+        <h1 class="masthead">Chro<em>matic</em></h1>
+        <p class="hero-description" data-i18n="heroDescription"></p>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-label" data-i18n="statLabelModes"></span>
+            <span class="stat-value" data-i18n="statValueModes"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label" data-i18n="statLabelOutput"></span>
+            <span class="stat-value" data-i18n="statValueOutput"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label" data-i18n="statLabelStorage"></span>
+            <span class="stat-value" data-i18n="statValueStorage"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <div class="language-switch" role="group" data-i18n-aria-label="languageSelector">
+          <button class="lang-btn" id="lang-pt" type="button" data-lang="pt-BR" aria-pressed="false" data-i18n-aria-label="langButtonPt">
+            <span class="lang-flag" aria-hidden="true">🇧🇷</span>
+            <span class="lang-label">PT</span>
+          </button>
+          <button class="lang-btn" id="lang-en" type="button" data-lang="en" aria-pressed="false" data-i18n-aria-label="langButtonEn">
+            <span class="lang-flag" aria-hidden="true">🇺🇸</span>
+            <span class="lang-label">EN</span>
+          </button>
+        </div>
+
+        <div class="button-row">
+          <button class="btn primary" id="btn-generate" type="button" data-i18n="generateButton"></button>
+          <button class="btn" id="btn-save" type="button" data-i18n="saveButton"></button>
+        </div>
+
+        <p class="panel-note" id="keyboard-note" data-i18n="keyboardNote" data-i18n-html="true"></p>
+      </div>
+    </header>
+
+    <main class="main-stack">
+      <section class="panel surface control-bar">
+        <div class="panel-heading panel-heading-compact">
+          <div>
+            <p class="eyebrow" data-i18n="controlsEyebrow"></p>
+            <h2 id="controls-title" data-i18n="controlsTitle"></h2>
+          </div>
+          <p class="panel-note panel-note-soft" data-i18n="controlsNote"></p>
+        </div>
+
+        <div class="control-grid">
+          <div class="field toolbar-field toolbar-field-mode">
+            <label for="mode-select" data-i18n="labelModeSelect"></label>
+            <select id="mode-select">
+              <option value="analogous"></option>
+              <option value="complementary"></option>
+              <option value="triadic"></option>
+              <option value="split"></option>
+              <option value="tetradic"></option>
+              <option value="monochromatic"></option>
+              <option value="random"></option>
+            </select>
+          </div>
+
+          <div class="field toolbar-field toolbar-field-count">
+            <label for="count-select" data-i18n="labelCountSelect"></label>
+            <select id="count-select">
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5" selected>5</option>
+              <option value="6">6</option>
+            </select>
+          </div>
+
+          <div class="field toolbar-field toolbar-field-base">
+            <label for="base-color" data-i18n="labelBaseColor"></label>
+            <div class="toolbar-inline toolbar-inline-color">
+              <input type="color" id="base-color" value="#c0392b" data-i18n-aria-label="baseColorAria" />
+              <button class="btn" id="btn-random-base" type="button" data-i18n="randomBaseButton"></button>
+            </div>
+          </div>
+
+          <div class="field toolbar-field toolbar-field-name">
+            <label for="palette-name" data-i18n="labelPaletteName"></label>
+            <input id="palette-name" type="text" maxlength="60" data-i18n-placeholder="paletteNamePlaceholder" />
+          </div>
+
+          <div class="field toolbar-field toolbar-field-export-format">
+            <label for="export-format" data-i18n="labelExportFormat"></label>
+            <select id="export-format">
+              <option value="css"></option>
+              <option value="scss"></option>
+              <option value="json"></option>
+              <option value="tailwind"></option>
+              <option value="semantic"></option>
+            </select>
+          </div>
+
+          <div class="field toolbar-field toolbar-field-export-action">
+            <span class="field-spacer" aria-hidden="true"></span>
+            <button class="btn subtle" id="btn-export" type="button" data-i18n="exportButton"></button>
+          </div>
+        </div>
+
+        <div class="helper-strip">
+          <p class="helper-title" data-i18n="helperTitle"></p>
+          <p class="helper-copy helper-copy-inline" data-i18n="helperCopy" data-i18n-html="true"></p>
+        </div>
+      </section>
+
+      <section class="panel surface preview-panel">
+        <div class="panel-heading preview-heading">
+          <div>
+            <p class="eyebrow" data-i18n="previewEyebrow"></p>
+            <h2 id="preview-title" data-i18n="previewTitle"></h2>
+          </div>
+          <p class="panel-note palette-meta-note" id="palette-meta"></p>
+        </div>
+
+        <div id="palette-strip" class="palette-strip" aria-live="polite"></div>
+
+        <div class="info-block">
+          <div class="info-title info-title-balanced">
+            <h3 data-i18n="tapToCopy"></h3>
+            <p class="panel-note panel-note-soft" data-i18n="chipsCopy"></p>
+          </div>
+          <div id="color-row" class="color-row"></div>
+        </div>
+      </section>
+
+      <section class="insight-grid">
+        <article class="panel surface contrast-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="contrastEyebrow"></p>
+              <h2 data-i18n="contrastTitle"></h2>
+            </div>
+            <p class="panel-note" data-i18n="contrastNote"></p>
+          </div>
+          <div id="contrast-grid" class="contrast-grid"></div>
+        </article>
+
+        <article class="panel surface preview-examples">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="appliedEyebrow"></p>
+              <h2 data-i18n="appliedTitle"></h2>
+            </div>
+            <p class="panel-note" data-i18n="appliedNote"></p>
+          </div>
+
+          <div id="usage-preview" class="usage-preview">
+            <div class="preview-showcase">
+              <span class="preview-badge" data-preview-key="badge"></span>
+              <h3 data-preview-key="headline"></h3>
+              <p data-preview-key="body"></p>
+              <div class="preview-actions">
+                <button type="button" class="preview-button preview-button-primary" data-preview-key="primaryButton"></button>
+                <button type="button" class="preview-button preview-button-secondary" data-preview-key="secondaryButton"></button>
+              </div>
+            </div>
+
+            <div class="preview-card">
+              <p class="preview-card-label" data-preview-key="cardLabel"></p>
+              <h4 data-preview-key="cardTitle"></h4>
+              <p data-preview-key="cardBody"></p>
+              <div class="preview-highlight">
+                <strong data-preview-key="highlightTitle"></strong>
+                <span data-preview-key="highlightBody"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel surface saved-panel">
+        <div class="saved-header">
+          <div>
+            <p class="eyebrow" data-i18n="archiveEyebrow"></p>
+            <h2 data-i18n="savedTitle"></h2>
+          </div>
+
+          <div class="saved-toolbar">
+            <label class="visually-hidden" for="saved-search" data-i18n="labelSearchSaved"></label>
+            <input id="saved-search" class="saved-search" type="search" data-i18n-placeholder="searchSavedPlaceholder" />
+            <p class="saved-count" id="saved-count"></p>
+          </div>
+        </div>
+
+        <div id="saved-grid" class="saved-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span data-i18n="footerLeft"></span>
+      <span data-i18n="footerRight"></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="src/js/palette.js"></script>
+  <script defer src="src/js/storage.js"></script>
+  <script defer src="src/js/clipboard.js"></script>
+  <script defer src="src/js/accessibility.js"></script>
+  <script defer src="src/js/export.js"></script>
+  <script defer src="src/js/i18n.js"></script>
+  <script defer src="src/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a defect in the CHROMATIC interface, behavior, or responsiveness.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please include enough detail for reproduction, especially viewport size, browser, and the part of the interface affected.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Briefly describe the bug.
+      placeholder: The hero spacing collapses on tablet widths...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps needed to trigger the problem.
+      placeholder: |
+        1. Open the app
+        2. Resize to 768px width
+        3. Generate a palette
+        4. Observe the overlap in the control panel
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: The control panel should stack cleanly without overlap.
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      description: Include browser, OS, and viewport/device if relevant.
+      placeholder: Chrome 135 on Windows 11, 390px viewport
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional context
+      description: Add screenshots, recordings, console output, or notes if useful.
+

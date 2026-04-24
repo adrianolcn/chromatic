@@ -1,0 +1,21 @@
+{
+  "name": "chromatic",
+  "version": "1.0.0",
+  "description": "Responsive editorial-style color palette generator.",
+  "license": "MIT",
+  "keywords": [
+    "color-palette",
+    "design-tokens",
+    "accessibility",
+    "vanilla-js",
+    "github-pages"
+  ],
+  "scripts": {
+    "serve": "node scripts/static-server.js",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

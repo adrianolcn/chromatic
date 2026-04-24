@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Chromatic favicon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111111" />
+      <stop offset="100%" stop-color="#2e2a27" />
+    </linearGradient>
+    <linearGradient id="stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6d365" />
+      <stop offset="35%" stop-color="#fda085" />
+      <stop offset="70%" stop-color="#c0392b" />
+      <stop offset="100%" stop-color="#5b2c6f" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#bg)" />
+  <path d="M18 32c0-8.837 7.163-16 16-16 5.487 0 10.328 2.761 13.208 6.967" fill="none" stroke="url(#stroke)" stroke-linecap="round" stroke-width="6" />
+  <path d="M46 32c0 8.837-7.163 16-16 16-5.487 0-10.328-2.761-13.208-6.967" fill="none" stroke="#f4efe8" stroke-linecap="round" stroke-width="6" />
+</svg>
