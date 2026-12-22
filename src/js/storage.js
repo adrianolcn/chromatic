@@ -19,6 +19,36 @@
     }
   }
 
+  // Access to localStorage throws when the browser blocks site data, and writes
+  // also throw when the quota is exceeded. Neither should stop the app.
+  function readItem(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function writeItem(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (error) {
+      console.warn("Could not write to local storage.", error);
+      return false;
+    }
+  }
+
+  function toIsoDate(value) {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? null : date.toISOString();
+  }
+
+  function hasColors(record) {
+    const colors = Array.isArray(record) ? record : record && record.colors;
+    return Array.isArray(colors) && colors.length > 0;
+  }
+
   function normalizePaletteRecord(record, index) {
     const fallbackId = Date.now() + index;
     const now = new Date().toISOString();
@@ -32,6 +62,8 @@
       ? record.name.trim()
       : "Palette " + String(index + 1).padStart(2, "0");
 
+    const createdAt = toIsoDate(record && record.createdAt) || toIsoDate(record && record.id) || now;
+
     return {
       id: record && record.id ? record.id : fallbackId,
       name,
@@ -40,36 +72,40 @@
       mode: record && record.mode ? record.mode : "random",
       count: record && record.count ? Number(record.count) : colors.length || 5,
       locks: Chromatic.palette.normalizeLocks(record && record.locks ? record.locks : [], colors.length || 5),
-      createdAt: record && record.createdAt ? record.createdAt : record && record.id ? new Date(record.id).toISOString() : now,
-      updatedAt: record && record.updatedAt ? record.updatedAt : record && record.createdAt ? record.createdAt : now
+      createdAt,
+      updatedAt: toIsoDate(record && record.updatedAt) || createdAt
     };
   }
 
   function loadPalettes() {
-    const rawPalettes = safeParse(localStorage.getItem(STORAGE_KEYS.palettes), []);
-    const normalized = rawPalettes.map(normalizePaletteRecord);
+    const rawPalettes = safeParse(readItem(STORAGE_KEYS.palettes), []);
+    if (!Array.isArray(rawPalettes)) {
+      return [];
+    }
+
+    const normalized = rawPalettes.filter(hasColors).map(normalizePaletteRecord);
     savePalettes(normalized);
     return normalized;
   }
 
   function savePalettes(palettes) {
-    localStorage.setItem(STORAGE_KEYS.palettes, JSON.stringify(palettes));
+    return writeItem(STORAGE_KEYS.palettes, JSON.stringify(palettes));
   }
 
   function loadLanguage() {
-    return localStorage.getItem(STORAGE_KEYS.language);
+    return readItem(STORAGE_KEYS.language);
   }
 
   function saveLanguage(language) {
-    localStorage.setItem(STORAGE_KEYS.language, language);
+    writeItem(STORAGE_KEYS.language, language);
   }
 
   function loadExportFormat() {
-    return localStorage.getItem(STORAGE_KEYS.exportFormat) || "css";
+    return readItem(STORAGE_KEYS.exportFormat) || "css";
   }
 
   function saveExportFormat(format) {
-    localStorage.setItem(STORAGE_KEYS.exportFormat, format);
+    writeItem(STORAGE_KEYS.exportFormat, format);
   }
 
   function createPaletteRecord(payload) {

@@ -612,12 +612,12 @@
       });
 
       state.savedPalettes.unshift(record);
-      storage.savePalettes(state.savedPalettes);
+      const stored = storage.savePalettes(state.savedPalettes);
       state.activePaletteId = record.id;
       state.paletteName = "";
       elements.paletteName.value = "";
       renderSavedPalettes();
-      showToast(i18n.t("paletteSaved"));
+      showToast(i18n.t(stored ? "paletteSaved" : "storageUnavailable"));
     }
 
     function loadPalette(record) {
