@@ -19,6 +19,7 @@
       btnGenerate: document.getElementById("btn-generate"),
       btnSave: document.getElementById("btn-save"),
       btnExport: document.getElementById("btn-export"),
+      btnDownload: document.getElementById("btn-download"),
       btnRandomBase: document.getElementById("btn-random-base"),
       paletteMeta: document.getElementById("palette-meta"),
       paletteStrip: document.getElementById("palette-strip"),
@@ -93,6 +94,7 @@
 
       elements.btnSave.addEventListener("click", saveCurrentPalette);
       elements.btnExport.addEventListener("click", exportCurrentPalette);
+      elements.btnDownload.addEventListener("click", downloadCurrentPalette);
 
       elements.btnRandomBase.addEventListener("click", () => {
         state.baseColor = paletteApi.randomHex();
@@ -704,25 +706,35 @@
       showToast(copied ? i18n.t("exportCopied", { format: getExportFormatLabel(state.exportFormat) }) : i18n.t("copyFailed"));
     }
 
+    function currentExportState() {
+      return {
+        colors: state.colors,
+        mode: state.mode,
+        baseColor: state.baseColor,
+        count: state.count,
+        paletteName: elements.paletteName.value.trim()
+      };
+    }
+
     async function exportCurrentPalette() {
       if (!state.colors.length) {
         showToast(i18n.t("nothingToExport"));
         return;
       }
 
-      const output = exporter.formatExport(
-        {
-          colors: state.colors,
-          mode: state.mode,
-          baseColor: state.baseColor,
-          count: state.count,
-          paletteName: elements.paletteName.value.trim()
-        },
-        state.exportFormat
-      );
-
+      const output = exporter.formatExport(currentExportState(), state.exportFormat);
       const copied = await clipboard.copyText(output);
       showToast(copied ? i18n.t("exportCopied", { format: getExportFormatLabel(state.exportFormat) }) : i18n.t("copyFailed"));
+    }
+
+    function downloadCurrentPalette() {
+      if (!state.colors.length) {
+        showToast(i18n.t("nothingToExport"));
+        return;
+      }
+
+      const file = exporter.downloadExport(currentExportState(), state.exportFormat);
+      showToast(i18n.t("exportDownloaded", { file }));
     }
 
     function showToast(message) {

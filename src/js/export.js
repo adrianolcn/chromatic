@@ -110,10 +110,45 @@
     }
   }
 
+  const FILE_TYPES = {
+    css: { suffix: ".css", mime: "text/css" },
+    scss: { suffix: ".scss", mime: "text/x-scss" },
+    json: { suffix: ".json", mime: "application/json" },
+    tailwind: { suffix: ".tailwind.config.js", mime: "text/javascript" },
+    semantic: { suffix: ".tokens.css", mime: "text/css" }
+  };
+
+  function fileName(paletteName, format) {
+    const slug = String(paletteName || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    return (slug || "chromatic-palette") + (FILE_TYPES[format] || FILE_TYPES.css).suffix;
+  }
+
+  function downloadExport(state, format) {
+    const type = (FILE_TYPES[format] || FILE_TYPES.css).mime;
+    const blob = new Blob([formatExport(state, format) + "\n"], { type: type + ";charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = fileName(state.paletteName, format);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    // Revoking right away can cancel the download in some browsers.
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return link.download;
+  }
+
   Chromatic.exporter = {
     buildIndexedTokens,
     buildSemanticTokens,
     buildPayload,
-    formatExport
+    formatExport,
+    fileName,
+    downloadExport
   };
 })();

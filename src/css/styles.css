@@ -465,8 +465,17 @@ textarea:focus-visible,
   align-self: end;
 }
 
+.toolbar-export-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbar-export-buttons .btn {
+  flex: 1 1 auto;
+}
+
 .toolbar-field-export-action .btn {
-  width: 100%;
   white-space: nowrap;
 }
 

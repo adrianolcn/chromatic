@@ -22,6 +22,7 @@ Ele foi criado para gerar paletas harmônicas, analisar contraste, exportar toke
   - JSON
   - Tailwind
   - Tokens semânticos
+- ⬇️ Baixa os tokens como arquivo
 - 💾 Salva paletas localmente
 - 🔎 Permite buscar paletas salvas
 - 🌎 Possui interface em **português** e **inglês**
@@ -261,7 +262,6 @@ i18n
 Algumas ideias para próximas versões:
 
 - Importação de tokens colados
-- Download direto dos arquivos exportados
 - Comparação entre paletas
 - Simulação de daltonismo
 - Mais estratégias para tokens semânticos
