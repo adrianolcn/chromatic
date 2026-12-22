@@ -1137,7 +1137,8 @@ input[type="color"] {
   .control-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-areas:
-      "mode mode count count base base"
+      "mode mode mode count count count"
+      "base base base base base base"
       "name name name name name name"
       "export export export export action action";
   }
