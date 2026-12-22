@@ -16,6 +16,7 @@ Ele foi criado para gerar paletas harmônicas, analisar contraste, exportar toke
 - 📋 Copia cores rapidamente para a área de transferência
 - ♿ Analisa contraste com foco em acessibilidade
 - 🧪 Ajuda a validar combinações de texto e fundo
+- 👁️ Simula três tipos de daltonismo sobre a paleta
 - 📦 Exporta tokens em:
   - CSS
   - SCSS
@@ -263,7 +264,6 @@ Algumas ideias para próximas versões:
 - Importação de tokens colados
 - Download direto dos arquivos exportados
 - Comparação entre paletas
-- Simulação de daltonismo
 - Mais estratégias para tokens semânticos
 - Histórico de paletas geradas
 - Modo favorito para destacar combinações especiais

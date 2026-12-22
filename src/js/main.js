@@ -21,6 +21,7 @@
       btnExport: document.getElementById("btn-export"),
       btnRandomBase: document.getElementById("btn-random-base"),
       paletteMeta: document.getElementById("palette-meta"),
+      visionSelect: document.getElementById("vision-select"),
       paletteStrip: document.getElementById("palette-strip"),
       colorRow: document.getElementById("color-row"),
       contrastGrid: document.getElementById("contrast-grid"),
@@ -71,6 +72,11 @@
       elements.baseColor.addEventListener("input", () => {
         state.baseColor = paletteApi.normalizeHex(elements.baseColor.value);
         generatePalette({ preserveLocks: true, announce: false });
+      });
+
+      elements.visionSelect.addEventListener("change", () => {
+        const vision = elements.visionSelect.value;
+        elements.body.style.setProperty("--vision-filter", vision ? 'url("#vision-' + vision + '")' : "none");
       });
 
       elements.paletteName.addEventListener("input", () => {
