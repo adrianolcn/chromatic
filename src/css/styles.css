@@ -609,6 +609,17 @@ input[type="color"] {
   gap: 14px;
 }
 
+.vision-field {
+  max-width: 320px;
+  margin-block: 18px;
+}
+
+/* --vision-filter is set from JavaScript: a url(#id) written here would point
+   to an element inside this stylesheet instead of the page. */
+:is(.palette-strip, .pill-swatch, .contrast-chip, .usage-preview, .saved-swatches) {
+  filter: var(--vision-filter, none);
+}
+
 .palette-strip,
 .color-row {
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
