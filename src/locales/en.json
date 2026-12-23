@@ -61,6 +61,7 @@
   "exportFormatTailwind": "Tailwind Config",
   "exportFormatSemantic": "Semantic Tokens",
   "paletteSaved": "Palette saved locally",
+  "storageUnavailable": "Palette kept for this session only: this browser did not allow saving it",
   "paletteDeleted": "Palette deleted",
   "paletteLoaded": "Palette loaded",
   "paletteDuplicated": "Palette duplicated",
