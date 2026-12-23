@@ -481,6 +481,10 @@
       elements.usagePreview.style.setProperty("--preview-surface", semantic.surface);
       elements.usagePreview.style.setProperty("--preview-text", backgroundText);
       elements.usagePreview.style.setProperty("--preview-surface-text", surfaceText);
+      elements.usagePreview.style.setProperty(
+        "--preview-primary-text",
+        accessibility.preferredTextColor(semantic.primary, "#111111", "#FFFFFF")
+      );
     }
 
     function buildAutomaticName() {
