@@ -341,12 +341,16 @@
             state.baseColor = state.colors[index];
             elements.baseColor.value = state.baseColor;
           }
+          // Rebuilding the strip here would remove this input and close the
+          // browser's color picker mid-drag, so only this swatch is refreshed.
+          article.style.background = state.colors[index];
+          article.querySelector(".swatch-hex").textContent = state.colors[index];
           updatePaletteMeta();
-          renderPaletteStrip();
           renderColorRow();
           renderContrast();
           renderUsagePreview();
         });
+        editInput.addEventListener("change", renderPaletteStrip);
 
         const editButton = document.createElement("button");
         editButton.type = "button";
