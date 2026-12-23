@@ -112,7 +112,13 @@
           return;
         }
 
-        if (event.code === "Space") {
+        // Space already activates a focused button or saved palette card. The
+        // event target is checked because loading a card re-renders the list
+        // and drops the focus before this listener runs.
+        const activatesFocusedElement = event.target instanceof Element
+          && event.target.closest("button, a, .saved-card");
+
+        if (event.code === "Space" && !activatesFocusedElement) {
           event.preventDefault();
           generatePalette({ preserveLocks: true, announce: false });
         }
